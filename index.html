@@ -503,13 +503,11 @@
         /* =========================================================
            RESPONSIVE BREAKPOINTS (LAPTOP, TABLET, ANDROID)
            ========================================================= */
-        /* Tablet (769px - 1024px) */
         @media (max-width: 1024px) {
             .main_content { padding: 20px; }
             .card { padding: 18px; }
         }
 
-        /* Mobile / Android (<= 768px) */
         @media (max-width: 768px) {
             .navbar { padding: 0 14px; height: 60px; }
             .logo_item { font-size: 18px; gap: 8px; }
@@ -524,7 +522,6 @@
             .main_content { margin-top: 60px; margin-left: 0 !important; padding: 14px; }
             .card { padding: 16px; border-radius: 14px; margin-bottom: 16px; }
             
-            /* Prevent iOS/Android auto-zoom on input focus */
             input, select, button { font-size: 15px; padding: 12px; }
             th, td { padding: 10px 10px; font-size: 13px; }
             .center-screen-box { margin: 50px auto 0; }
@@ -614,6 +611,7 @@
                 <li class="item"><a class="nav_link" onclick="window.gantiTabAdmin('barang-keluar', this)"><span class="navlink_icon"><i class='bx bx-export'></i></span><span class="navlink">Data Brg Keluar (Trx)</span></a></li>
                 <li class="item"><a class="nav_link" onclick="window.gantiTabAdmin('pemakaian-tinta', this)"><span class="navlink_icon"><i class='bx bx-droplet'></i></span><span class="navlink">Pemakaian Tinta</span></a></li>
                 <li class="item"><a class="nav_link" onclick="window.gantiTabAdmin('purchase-order', this)"><span class="navlink_icon"><i class='bx bx-cart-download'></i></span><span class="navlink">Purchase Order (PO)</span><span id="notif-admin-po" class="notif-badge hidden" style="position:relative; margin-left:10px; top:auto; right:auto;"></span></a></li>
+                <li class="item"><a class="nav_link" onclick="window.gantiTabAdmin('suplier', this)"><span class="navlink_icon"><i class='bx bx-store-alt'></i></span><span class="navlink">Data Suplier</span></a></li>
                 <li class="item"><a class="nav_link" onclick="window.gantiTabAdmin('pelanggan', this)"><span class="navlink_icon"><i class='bx bx-group'></i></span><span class="navlink">Data Pelanggan</span></a></li>
                 <li class="item"><a class="nav_link" onclick="window.gantiTabAdmin('rekap-absen', this)"><span class="navlink_icon"><i class='bx bx-calendar-check'></i></span><span class="navlink">Rekap Absensi</span></a></li>
                 <li class="item" style="margin-top: 15px;"><a class="nav_link" style="background:var(--purple); color:white; box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);" onclick="window.bukaMenuAbsen()"><span class="navlink_icon"><i class='bx bx-camera'></i></span><span class="navlink">Absen Selfie Masuk</span></a></li>
@@ -795,6 +793,32 @@
                     </div>
                     <div style="display: flex; justify-content: flex-end; margin-top: 16px; background: #f8fafc; border: 1px solid var(--border-color); padding: 14px 18px; border-radius: 12px;">
                         <h4 style="margin: 0;">Total Pemakaian Tinta: <span id="tot-qty-tinta" style="color: var(--purple);">0</span> Qty</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-tab-suplier" class="hidden">
+                <div class="card" style="border-top: 4px solid var(--info);">
+                    <h3>🏢 Tambah Data Suplier</h3>
+                    <div class="input-group">
+                        <input type="text" id="sup-nama" placeholder="Nama Suplier / PT (*Wajib)" style="flex: 1 1 45%;">
+                        <input type="number" id="sup-tlp" placeholder="No. WA / Telepon (*Wajib, cth: 0812...)" style="flex: 1 1 45%;">
+                        <input type="text" id="sup-sales" placeholder="Nama Sales / PIC Suplier (Opsional)" style="flex: 1 1 45%;">
+                        <input type="text" id="sup-alamat" placeholder="Alamat / Keterangan Produk (Opsional)" style="flex: 1 1 45%;">
+                    </div>
+                    <button id="btn-simpan-suplier" class="btn-info" onclick="window.simpanSuplier()">Simpan Data Suplier</button>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 12px;">
+                        <h3 style="margin: 0;">📋 Daftar Suplier Terdaftar</h3>
+                        <input type="text" id="cari-suplier-admin" placeholder="🔍 Cari Nama / No. WA Suplier..." onkeyup="window.cariDataSuplier()" style="flex: 1; max-width: 320px; border: 1.5px solid var(--info); margin: 0;">
+                    </div>
+                    <div class="table-scroll-container">
+                        <table id="tabel-admin-suplier">
+                            <thead><tr><th style="width: 40px; text-align: center;">No</th><th>Nama Suplier</th><th>No. WA / Telepon</th><th>Sales / PIC</th><th>Alamat / Keterangan</th><th style="text-align: center;">Aksi</th></tr></thead>
+                            <tbody><tr><td colspan='6' style='text-align:center;'>Memuat data suplier...</td></tr></tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -1087,6 +1111,25 @@
     </div>
 </div>
 
+<div id="modal-edit-suplier" class="modal hidden">
+    <div class="modal-content">
+        <h3>Edit Data Suplier</h3>
+        <input type="hidden" id="edit-sup-id">
+        <label style="font-size: 13px; font-weight: 600;">Nama Suplier / PT:</label>
+        <input type="text" id="edit-sup-nama" placeholder="Nama Suplier">
+        <label style="font-size: 13px; font-weight: 600;">No. WA / Telepon:</label>
+        <input type="number" id="edit-sup-tlp" placeholder="No. WA / Telepon">
+        <label style="font-size: 13px; font-weight: 600;">Sales / PIC:</label>
+        <input type="text" id="edit-sup-sales" placeholder="Nama Sales / PIC">
+        <label style="font-size: 13px; font-weight: 600;">Alamat / Keterangan:</label>
+        <input type="text" id="edit-sup-alamat" placeholder="Alamat / Keterangan">
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <button class="btn-success" style="flex: 1;" onclick="window.simpanEditSuplier()">Simpan Perubahan</button>
+            <button class="btn-danger" style="flex: 1;" onclick="document.getElementById('modal-edit-suplier').classList.add('hidden')">Batal</button>
+        </div>
+    </div>
+</div>
+
 <div id="modal-proses-po" class="modal hidden">
     <div class="modal-content" style="max-width: 620px; max-height: 90vh; overflow-y: auto;">
         <h3 style="color: var(--primary); border-bottom: 1.5px solid var(--border-color); padding-bottom: 10px;">ACC & Proses PO ke Suplier</h3>
@@ -1232,6 +1275,7 @@
     
     let inventori = []; let keranjang = []; let listPOKasir = []; let loggedInUserEmail = ""; let userRole = ""; let namaUserTampil = "";
     window.kameraStream = null; window.dataRiwayatKasir = []; window.trxEditAktif = null; window.pelangganSetiaMap = {}; window.trxAktifStruk = null; let dataPO = []; let isInitialLoadPO = true; const notifSound = new Audio("https://actions.google.com/sounds/v1/ui/message_notification.ogg");
+    window.dataSuplier = []; window.suplierMap = {};
 
     // Helper deteksi Colourant kategori Alat/Umum (Pemakaian Tinta Non-Omset)
     window.cekItemTinta = function(item) {
@@ -1366,10 +1410,11 @@
     window.gantiTabAdmin = function(tabName, element) {
         if(element) { document.querySelectorAll('.nav_link').forEach(el => el.classList.remove('active')); element.classList.add('active'); }
         document.getElementById("kasir-wrapper").classList.add("hidden"); document.getElementById("pesan-wrapper").classList.add("hidden"); document.getElementById("admin-wrapper").classList.remove("hidden");
-        document.getElementById("admin-tab-utama").classList.add("hidden"); document.getElementById("admin-tab-purchase-order").classList.add("hidden"); document.getElementById("admin-tab-rekap-absen").classList.add("hidden"); document.getElementById("admin-tab-pelanggan").classList.add("hidden"); document.getElementById("admin-tab-barang-masuk").classList.add("hidden"); document.getElementById("admin-tab-barang-keluar").classList.add("hidden"); document.getElementById("admin-tab-pemakaian-tinta").classList.add("hidden");
+        document.getElementById("admin-tab-utama").classList.add("hidden"); document.getElementById("admin-tab-purchase-order").classList.add("hidden"); document.getElementById("admin-tab-suplier").classList.add("hidden"); document.getElementById("admin-tab-rekap-absen").classList.add("hidden"); document.getElementById("admin-tab-pelanggan").classList.add("hidden"); document.getElementById("admin-tab-barang-masuk").classList.add("hidden"); document.getElementById("admin-tab-barang-keluar").classList.add("hidden"); document.getElementById("admin-tab-pemakaian-tinta").classList.add("hidden");
         
         if(tabName === 'utama') { document.getElementById("admin-tab-utama").classList.remove("hidden"); }
         else if(tabName === 'purchase-order') { document.getElementById("admin-tab-purchase-order").classList.remove("hidden"); document.getElementById("notif-admin-po").classList.add("hidden"); window.muatPOAdmin(); }
+        else if(tabName === 'suplier') { document.getElementById("admin-tab-suplier").classList.remove("hidden"); window.renderTabelSuplier(); }
         else if(tabName === 'rekap-absen') { document.getElementById("admin-tab-rekap-absen").classList.remove("hidden"); window.muatRekapAbsen(); }
         else if(tabName === 'pelanggan') { document.getElementById("admin-tab-pelanggan").classList.remove("hidden"); }
         else if(tabName === 'barang-masuk') { document.getElementById("admin-tab-barang-masuk").classList.remove("hidden"); window.muatBarangMasuk(); }
@@ -1463,6 +1508,153 @@
 
     onSnapshot(collection(db, "barang"), (snapshot) => { inventori = []; snapshot.forEach((doc) => { inventori.push({ id: doc.id, ...doc.data() }); }); window.updateTampilanBarangUtama(); window.muatStokKasir(); });
 
+    // --- LISTENER REALTIME DATA SUPLIER ---
+    onSnapshot(collection(db, "suplier"), (snapshot) => {
+        window.dataSuplier = [];
+        window.suplierMap = {};
+        const datalist = document.getElementById("data-suplier");
+        if (datalist) datalist.innerHTML = "";
+
+        snapshot.forEach((docSnap) => {
+            const sup = { id: docSnap.id, ...docSnap.data() };
+            window.dataSuplier.push(sup);
+            if (sup.nama) {
+                window.suplierMap[sup.nama.trim().toUpperCase()] = sup;
+                if (datalist) {
+                    const opt = document.createElement("option");
+                    opt.value = sup.nama;
+                    datalist.appendChild(opt);
+                }
+            }
+        });
+        window.dataSuplier.sort((a, b) => (a.nama || "").localeCompare(b.nama || ""));
+        window.renderTabelSuplier();
+    });
+
+    window.autofillSuplier = function() {
+        const inputNama = document.getElementById("po-nama-suplier").value.trim().toUpperCase();
+        const sup = window.suplierMap[inputNama];
+        if (sup && sup.tlp) {
+            document.getElementById("po-tlp-suplier").value = sup.tlp;
+        }
+    };
+
+    window.simpanSuplier = async function() {
+        const nama = document.getElementById("sup-nama").value.trim();
+        const tlp = document.getElementById("sup-tlp").value.trim();
+        const sales = document.getElementById("sup-sales").value.trim();
+        const alamat = document.getElementById("sup-alamat").value.trim();
+
+        if (!nama || !tlp) {
+            window.customAlert("Nama Suplier dan No. WA / Telepon wajib diisi!");
+            return;
+        }
+
+        const btn = document.getElementById("btn-simpan-suplier");
+        btn.innerText = "Menyimpan..."; btn.disabled = true;
+        try {
+            await addDoc(collection(db, "suplier"), {
+                nama: nama,
+                tlp: tlp,
+                sales: sales || "-",
+                alamat: alamat || "-"
+            });
+            showMsg("Data Suplier berhasil disimpan!", false);
+            document.getElementById("sup-nama").value = "";
+            document.getElementById("sup-tlp").value = "";
+            document.getElementById("sup-sales").value = "";
+            document.getElementById("sup-alamat").value = "";
+        } catch (e) {
+            showMsg("Gagal menyimpan suplier: " + e.message);
+        }
+        btn.innerText = "Simpan Data Suplier"; btn.disabled = false;
+    };
+
+    window.renderTabelSuplier = function() {
+        const tbody = document.querySelector("#tabel-admin-suplier tbody");
+        if (!tbody) return;
+        if (!window.dataSuplier || window.dataSuplier.length === 0) {
+            tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>Belum ada data suplier.</td></tr>";
+            return;
+        }
+        let html = "";
+        window.dataSuplier.forEach((sup, idx) => {
+            html += `<tr>
+                <td style="text-align:center;">${idx + 1}</td>
+                <td><strong>${sup.nama}</strong></td>
+                <td>${sup.tlp || '-'}</td>
+                <td>${sup.sales || '-'}</td>
+                <td>${sup.alamat || '-'}</td>
+                <td style="text-align:center; white-space:nowrap;">
+                    <button class="btn-warning" style="padding:6px 10px; font-size:12px; margin-right:4px; width:auto;" onclick="window.bukaEditSuplier('${sup.id}')">✏️ Edit</button>
+                    <button class="btn-danger" style="padding:6px 10px; font-size:12px; width:auto;" onclick="window.hapusSuplier('${sup.id}')">🗑️ Hapus</button>
+                </td>
+            </tr>`;
+        });
+        tbody.innerHTML = html;
+    };
+
+    window.cariDataSuplier = function() {
+        const input = document.getElementById("cari-suplier-admin").value.toLowerCase();
+        const table = document.getElementById("tabel-admin-suplier");
+        const tr = table.getElementsByTagName("tr");
+        for (let i = 1; i < tr.length; i++) {
+            let tdNama = tr[i].getElementsByTagName("td")[1];
+            let tdTlp = tr[i].getElementsByTagName("td")[2];
+            let tdSales = tr[i].getElementsByTagName("td")[3];
+            if (tdNama || tdTlp) {
+                let txtValue = (tdNama.textContent || tdNama.innerText) + " " + (tdTlp.textContent || tdTlp.innerText) + " " + (tdSales ? tdSales.textContent : "");
+                tr[i].style.display = txtValue.toLowerCase().indexOf(input) > -1 ? "" : "none";
+            }
+        }
+    };
+
+    window.bukaEditSuplier = function(id) {
+        const sup = window.dataSuplier.find(s => s.id === id);
+        if (!sup) return;
+        document.getElementById("edit-sup-id").value = sup.id;
+        document.getElementById("edit-sup-nama").value = sup.nama || "";
+        document.getElementById("edit-sup-tlp").value = sup.tlp || "";
+        document.getElementById("edit-sup-sales").value = sup.sales !== "-" ? sup.sales : "";
+        document.getElementById("edit-sup-alamat").value = sup.alamat !== "-" ? sup.alamat : "";
+        document.getElementById("modal-edit-suplier").classList.remove("hidden");
+    };
+
+    window.simpanEditSuplier = async function() {
+        const id = document.getElementById("edit-sup-id").value;
+        const nama = document.getElementById("edit-sup-nama").value.trim();
+        const tlp = document.getElementById("edit-sup-tlp").value.trim();
+        const sales = document.getElementById("edit-sup-sales").value.trim();
+        const alamat = document.getElementById("edit-sup-alamat").value.trim();
+        if (!nama || !tlp) {
+            window.customAlert("Nama Suplier dan No. WA / Telepon wajib diisi!");
+            return;
+        }
+        try {
+            await updateDoc(doc(db, "suplier", id), {
+                nama: nama,
+                tlp: tlp,
+                sales: sales || "-",
+                alamat: alamat || "-"
+            });
+            document.getElementById("modal-edit-suplier").classList.add("hidden");
+            showMsg("Data suplier berhasil diperbarui!", false);
+        } catch (e) {
+            showMsg("Gagal memperbarui suplier: " + e.message);
+        }
+    };
+
+    window.hapusSuplier = function(id) {
+        window.customConfirm("Yakin ingin menghapus data suplier ini?", async function() {
+            try {
+                await deleteDoc(doc(db, "suplier", id));
+                showMsg("Data suplier dihapus!", false);
+            } catch (e) {
+                showMsg("Gagal menghapus suplier: " + e.message);
+            }
+        });
+    };
+
     // --- LAPORAN PENJUALAN ADMIN (Mengecualikan Colourant Kategori Alat) ---
     window.muatLaporan = function() {
         const filter = document.getElementById("filter-laporan").value;
@@ -1486,7 +1678,6 @@
             if(masukFilter) {
                 const tanggalFormat = wktDB.toLocaleString('id-ID', {day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
                 
-                // Hitung omset & profit hanya untuk barang jualan (bukan pemakaian tinta internal)
                 let omsetBarang = 0;
                 let profitBarang = 0;
                 let listRincian = `<ul style="margin: 0; padding-left: 15px; font-size: 12px; color: #475569;">`;
@@ -1659,7 +1850,7 @@
         let itemsHtmlPdf = ""; let itemsHtmlThermal = ""; let subtotal = 0;
         if(trx.items) {
             trx.items.forEach(item => {
-                if (window.cekItemTinta(item)) return; // Tidak dicetak di struk omset pelanggan
+                if (window.cekItemTinta(item)) return;
                 subtotal += item.total;
                 itemsHtmlPdf += `<tr><td>${item.nama}</td><td>${item.warna || '-'}</td><td style="text-align: right;">Rp ${item.hargaNetto.toLocaleString('id-ID')}</td><td style="text-align: center;">${item.qty}</td><td style="text-align: right;">Rp ${item.total.toLocaleString('id-ID')}</td></tr>`;
                 itemsHtmlThermal += `<tr><td colspan="2"><strong>${item.nama} (${item.warna || '-'})</strong></td></tr><tr><td>${item.qty} x ${item.hargaNetto.toLocaleString('id-ID')}</td><td style="text-align: right;">${item.total.toLocaleString('id-ID')}</td></tr>`;
@@ -1888,6 +2079,33 @@
     // ==========================================
     // 3. FUNGSI ADMIN: PURCHASE ORDER (PO)
     // ==========================================
+    window.kirimPOkeWA = function(id) {
+        const po = dataPO.find(p => p.id === id);
+        if (!po) return;
+        const supNama = po.suplier ? po.suplier.nama : "-";
+        const supTlp = po.suplier ? po.suplier.tlp : "";
+        if (!supTlp || supTlp === "-") {
+            window.customAlert("Nomor WA / Telepon Suplier tidak tercatat di PO ini!");
+            return;
+        }
+        let noWa = supTlp.replace(/[^0-9]/g, '');
+        if (noWa.startsWith('0')) {
+            noWa = '62' + noWa.substring(1);
+        } else if (!noWa.startsWith('62')) {
+            noWa = '62' + noWa;
+        }
+        const ptNama = (po.pemesan && po.pemesan.nama) ? po.pemesan.nama : "PT CAKRA BUANA FORTUNATA";
+        const ptAlamat = (po.pemesan && po.pemesan.alamat) ? po.pemesan.alamat : "Komplek Ruko Sawangan Megah, Jl. Raya Parung - Ciputat Jalan Sawangan Raya No. A3, Serua, Kec. Bojongsari, Kota Depok, Jawa Barat 16516";
+        const tglPO = new Date(po.waktuACC || po.waktuRequest).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+        let daftarBarang = "";
+        (po.items || []).forEach((itm, idx) => {
+            daftarBarang += `${idx + 1}. ${itm.nama} — *${itm.qty} Qty*\n`;
+        });
+        const teksWA = `Halo *${supNama}*,\n\nKami dari *${ptNama}* (Toko Cat Roda Selatan) ingin mengajukan Purchase Order (PO) dengan rincian berikut:\n\n*No. PO:* ${po.noPO}\n*Tanggal:* ${tglPO}\n\n*Daftar Pesanan:*\n${daftarBarang}\n*Alamat Pengiriman:*\n${ptAlamat}\n\nMohon konfirmasi ketersediaan dan jadwal pengirimannya. Terima kasih. 🙏`;
+        const urlWA = `https://api.whatsapp.com/send?phone=${noWa}&text=${encodeURIComponent(teksWA)}`;
+        window.open(urlWA, '_blank');
+    };
+
     window.muatPOAdmin = function() {
         const tbody = document.querySelector("#tabel-po-admin tbody");
         if(dataPO.length === 0) { tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;'>Belum ada data Request PO.</td></tr>"; return; }
@@ -1906,7 +2124,7 @@
                 btnHtml = `<button class="btn-success" style="padding:6px 10px; font-size:12px; margin-bottom:4px; width:auto;" onclick="window.bukaModalProsesPO('${po.id}')">✔️ Proses / ACC</button><br><button class="btn-danger" style="padding:6px 10px; font-size:12px; width:auto;" onclick="window.hapusPO('${po.id}')">🗑️ Hapus</button>`;
             } else if(po.status === "Diproses ke Suplier") {
                 statHtml = `<span style="background:#cffafe; color:#0e7490; padding:4px 10px; border-radius:999px; font-weight:700; font-size:11px;">Diproses ke Suplier</span>`;
-                btnHtml = `<button class="btn-primary" style="padding:6px 10px; font-size:12px; margin-bottom:4px; width:auto;" onclick="window.cetakSuratPO('${po.id}')">🖨️ Surat PO</button><br><button class="btn-warning" style="padding:6px 10px; font-size:12px; width:auto;" onclick="window.bukaModalDatang('${po.id}')">📦 Brg Datang</button>`;
+                btnHtml = `<button class="btn-success" style="padding:6px 10px; font-size:12px; margin-bottom:4px; width:auto;" onclick="window.kirimPOkeWA('${po.id}')">💬 Kirim WA</button><br><button class="btn-primary" style="padding:6px 10px; font-size:12px; margin-bottom:4px; width:auto;" onclick="window.cetakSuratPO('${po.id}')">🖨️ Surat PO</button><br><button class="btn-warning" style="padding:6px 10px; font-size:12px; width:auto;" onclick="window.bukaModalDatang('${po.id}')">📦 Brg Datang</button>`;
             } else if(po.status === "Selesai") {
                 statHtml = `<span style="background:#dcfce7; color:#15803d; padding:4px 10px; border-radius:999px; font-weight:700; font-size:11px;">Selesai (Brg Datang)</span><br><small style="color:#64748b;">Tgl: ${po.tglDatang || '-'}</small>`;
                 btnHtml = `<button class="btn-info" style="padding:6px 10px; font-size:12px; width:auto;" onclick="window.cetakSuratPO('${po.id}')">Lihat PO</button>`;
@@ -1931,6 +2149,8 @@
     window.bukaModalProsesPO = function(id) {
         const po = dataPO.find(p => p.id === id); if(!po) return;
         document.getElementById("proses-id-po").value = po.id; document.getElementById("proses-nopo").innerText = po.noPO;
+        document.getElementById("po-nama-suplier").value = "";
+        document.getElementById("po-tlp-suplier").value = "";
         const tbody = document.querySelector("#tabel-edit-po-admin tbody"); tbody.innerHTML = "";
         po.items.forEach((itm, idx) => { tbody.innerHTML += `<tr><td style="padding:8px;">${itm.nama}<br><small style="color:#64748b;">(Stok Minta: ${itm.qty})</small></td><td style="padding:8px;"><input type="number" id="po-qty-acc-${idx}" value="${itm.qty}" min="1" style="width:100%; text-align:center; margin:0; padding:6px;"></td></tr>`; });
         document.getElementById("modal-proses-po").classList.remove("hidden");
@@ -1940,14 +2160,30 @@
         const id = document.getElementById("proses-id-po").value; const po = dataPO.find(p => p.id === id); if(!po) return;
         const suplierNama = document.getElementById("po-nama-suplier").value.trim(); const suplierTlp = document.getElementById("po-tlp-suplier").value.trim();
         const ptNama = document.getElementById("po-nama-pt").value.trim(); const ptAlamat = document.getElementById("po-alamat-pt").value.trim(); const ptTlp = document.getElementById("po-tlp-pt").value.trim();
-        if(!suplierNama) { window.customAlert("Nama Suplier Wajib Diisi!"); return; }
+        if(!suplierNama || !suplierTlp) { window.customAlert("Nama Suplier dan No Tlp/WA Suplier Wajib Diisi!"); return; }
         
         let newItems = [];
         po.items.forEach((itm, idx) => { let accQty = parseInt(document.getElementById(`po-qty-acc-${idx}`).value) || 0; newItems.push({ ...itm, qty: accQty }); });
         
+        let noWa = suplierTlp.replace(/[^0-9]/g, '');
+        if (noWa.startsWith('0')) {
+            noWa = '62' + noWa.substring(1);
+        } else if (!noWa.startsWith('62')) {
+            noWa = '62' + noWa;
+        }
+        const tglPO = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+        let daftarBarang = "";
+        newItems.forEach((itm, idx) => {
+            daftarBarang += `${idx + 1}. ${itm.nama} — *${itm.qty} Qty*\n`;
+        });
+        const teksWA = `Halo *${suplierNama}*,\n\nKami dari *${ptNama || 'PT CAKRA BUANA FORTUNATA'}* (Toko Cat Roda Selatan) ingin mengajukan Purchase Order (PO) dengan rincian berikut:\n\n*No. PO:* ${po.noPO}\n*Tanggal:* ${tglPO}\n\n*Daftar Pesanan:*\n${daftarBarang}\n*Alamat Pengiriman:*\n${ptAlamat}\n\nMohon konfirmasi ketersediaan dan jadwal pengirimannya. Terima kasih. 🙏`;
+        const urlWA = `https://api.whatsapp.com/send?phone=${noWa}&text=${encodeURIComponent(teksWA)}`;
+        const waWindow = window.open(urlWA, '_blank');
+
         try {
             await updateDoc(doc(db, "purchase_order", id), { items: newItems, status: "Diproses ke Suplier", waktuACC: new Date().toISOString(), suplier: { nama: suplierNama, tlp: suplierTlp }, pemesan: { nama: ptNama, alamat: ptAlamat, tlp: ptTlp } });
-            document.getElementById("modal-proses-po").classList.add("hidden"); showMsg("PO Berhasil Diproses ke Suplier!", false); await window.kirimNotifikasi(`✅ PO ACC: Admin telah memproses Request PO ${po.noPO} ke Suplier (${suplierNama}).`, "sales");
+            document.getElementById("modal-proses-po").classList.add("hidden"); showMsg("PO Berhasil Diproses & Diarahkan ke WhatsApp Suplier!", false); await window.kirimNotifikasi(`✅ PO ACC: Admin telah memproses Request PO ${po.noPO} ke Suplier (${suplierNama}).`, "sales");
+            if (!waWindow) { window.location.href = urlWA; }
         } catch(e) { showMsg("Gagal: " + e.message); }
     };
 
