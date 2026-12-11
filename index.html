@@ -1133,8 +1133,8 @@
             <div id="bc-item-harga" style="font-weight: 700; font-size: 13px; color: #334155; margin-bottom: 6px;"></div>
             <svg id="svg-barcode-item" style="max-width: 100%; height: auto;"></svg>
         </div>
-        <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn-success" style="flex: 1; padding: 11px;" onclick="window.print()">🖨️ Print Label</button>
+            <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-success" style="flex: 1; padding: 11px;" onclick="window.cetakLabelBarcode33x15()">🖨️ Print Label</button>
             <button class="btn-info" style="flex: 1; padding: 11px;" onclick="window.downloadBarcodePNG()">📥 Simpan PNG</button>
             <button class="btn-danger" style="width: 100%; padding: 10px; margin-top: 4px;" onclick="document.getElementById('modal-barcode-item').classList.add('hidden')">Tutup</button>
         </div>
@@ -1230,8 +1230,8 @@
 
 <div id="modal-struk" class="hidden">
     <div style="width:100%; height:100%; overflow-y:auto; padding:20px;">
-        <div id="area-print-struk-pdf" class="struk-box-pdf"><div style="text-align: center; margin-bottom: 10px;"><img src="icon-struk.png" style="width: 80px; height: auto; display: block; margin: 0 auto;"></div><h2>TOKO CAT RODA SELATAN</h2><p class="subtitle">Jl Raya Parung Ciputat Komplek Sawangan Megah<br>Blok A1/A4 Kota Depok<br><br>Tlp & Wa 62-857-1750-5188</p><div class="area-nota-pdf"><h3>NOTA: <span id="pdf-nota" style="font-weight:bold; color: #d9534f;"></span></h3><svg id="pdf-barcode-nota" style="margin-top: 6px; max-width: 240px;"></svg></div><div class="info-struk-pdf"><span class="label">Tanggal:</span> <span id="pdf-tgl"></span><span class="label">Sales:</span> <span id="pdf-sales"></span><span class="label">Pelanggan:</span> <span id="pdf-pelanggan"></span></div><div id="pdf-pengiriman-box" class="hidden" style="margin-bottom: 15px; background: #f8f9fa; padding: 10px; border: 1px dashed #000; text-align:center;"><strong>PENGIRIMAN TOKO</strong><br><span>Jarak: <span id="pdf-jarak"></span> Km | Berat: <span id="pdf-berat"></span> Kg</span></div><table class="tabel-struk-pdf"><thead><tr><th>Produk</th><th>Warna</th><th style="text-align: right;">Harga Satuan</th><th style="text-align: center;">Jumlah</th><th style="text-align: right;">Total</th></tr></thead><tbody id="struk-items-pdf"></tbody></table><div class="total-struk-pdf"><div><span>Subtotal Brg</span> <span>Rp <span id="pdf-subtotal">0</span></span></div><div id="pdf-baris-ongkir" class="hidden"><span>Biaya Kirim</span> <span>Rp <span id="pdf-ongkir">0</span></span></div><div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #000; font-weight: bold;"><span>GRAND TOTAL</span> <span>Rp <span id="pdf-total">0</span></span></div><div style="margin-top: 10px;"><span>Tunai</span> <span>Rp <span id="pdf-tunai">0</span></span></div><div><span>Kembalian</span> <span>Rp <span id="pdf-kembali">0</span></span></div></div><div class="footer-struk-pdf"><p>Harga sudah termasuk ppn & diskon (jika ada) & biaya tinting.</p><p>Barang yang sudah dibeli tidak dapat ditukar/dikembalikan.</p><div style="margin-top: 20px; border-top: 3px double #000; border-bottom: 3px double #000; padding: 10px 0; font-weight: bold; font-size: 16px;">STATUS: <span id="pdf-status-print"></span></div><p style="margin-top: 15px;">--- NOTA PEMBELIAN SAH ---</p><p>POS RODSEL V16.6</p><p>• Powered by Bang FER</p></div></div>
-        <div id="area-print-struk-thermal" class="struk-box-thermal hidden-screen"><div style="text-align: center; margin-bottom: 5px;"><img src="icon-struk.png" style="width: 60px; height: auto; display: block; margin: 0 auto;"></div><h2>TOKO CAT RODA SELATAN</h2><p class="subtitle">Jl Raya Parung Ciputat Komplek Sawangan Megah<br>Blok A1/A4</p><p class="subtitle">Tlp & Wa 62-857-1750-5188</p><div class="area-nota-thermal"><h3>NOTA: <span id="thermal-nota"></span></h3><svg id="thermal-barcode-nota" style="margin-top: 4px; max-width: 180px;"></svg></div><div class="info-struk-thermal"><div><span>Tanggal:</span> <span id="thermal-tgl"></span></div><div><span>Sales:</span> <span id="thermal-sales"></span></div><div><span>Pelanggan:</span> <span id="thermal-pelanggan"></span></div><div id="thermal-pengiriman-box" class="hidden" style="flex-direction: column; border: 1px dashed #000; margin-top: 5px; text-align: center;"><strong>PENGIRIMAN</strong><span>Jarak: <span id="thermal-jarak"></span>Km | Brg: <span id="thermal-berat"></span>Kg</span></div></div><div style="border-top: 1px dashed #000; border-bottom: 1px dashed #000; margin: 5px 0; padding: 2px 0;"><table class="tabel-struk-thermal"><tbody id="struk-items-thermal"></tbody></table></div><div class="total-struk-thermal"><div style="font-weight: normal;"><span>Subtotal</span> <span>Rp <span id="thermal-subtotal">0</span></span></div><div id="thermal-baris-ongkir" class="hidden" style="font-weight: normal;"><span>Ongkir</span> <span>Rp <span id="thermal-ongkir">0</span></span></div><div style="margin-top: 3px; padding-top: 3px; border-top: 1px solid #000;"><span>GRAND TOTAL</span> <span>Rp <span id="thermal-total">0</span></span></div><div style="font-weight: normal; margin-top: 5px;"><span>Tunai</span> <span>Rp <span id="thermal-tunai">0</span></span></div><div style="font-weight: normal;"><span>Kembalian</span> <span>Rp <span id="thermal-kembali">0</span></span></div></div><div class="footer-struk-thermal"><p>Hrg tmsk ppn & dskn & by tinting.</p><p>Brg yg dibeli tdk dpt ditukar.</p><div style="margin-top: 10px; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 3px 0; font-weight: bold; font-size: 12px;">STATUS: <span id="thermal-status-print"></span></div><p style="margin-top: 10px;">-- NOTA SAH --</p><p>Powered by Bang FER</p></div></div>
+        <div id="area-print-struk-pdf" class="struk-box-pdf"><div style="text-align: center; margin-bottom: 10px;"><img src="icon-struk.png" style="width: 80px; height: auto; display: block; margin: 0 auto;"></div><h2>TOKO CAT RODA SELATAN</h2><p class="subtitle">Jl Raya Parung Ciputat Komplek Sawangan Megah<br>Blok A1/A4 Kota Depok<br><br>Tlp & Wa 62-857-1750-5188</p><div class="area-nota-pdf"><h3>NOTA: <span id="pdf-nota" style="font-weight:bold; color: #d9534f;"></span></h3><svg id="pdf-barcode-nota" style="margin-top: 6px; max-width: 240px;"></svg></div><div class="info-struk-pdf"><span class="label">Tanggal:</span> <span id="pdf-tgl"></span><span class="label">Kasir/Sales:</span> <span id="pdf-sales"></span><span class="label">Pelanggan:</span> <span id="pdf-pelanggan"></span></div><div id="pdf-pengiriman-box" class="hidden" style="margin-bottom: 15px; background: #f8f9fa; padding: 10px; border: 1px dashed #000; text-align:center;"><strong>PENGIRIMAN TOKO</strong><br><span>Jarak: <span id="pdf-jarak"></span> Km | Berat: <span id="pdf-berat"></span> Kg</span></div><table class="tabel-struk-pdf"><thead><tr><th>Produk</th><th>Warna</th><th style="text-align: right;">Harga Satuan</th><th style="text-align: center;">Jumlah</th><th style="text-align: right;">Total</th></tr></thead><tbody id="struk-items-pdf"></tbody></table><div class="total-struk-pdf"><div><span>Subtotal Brg</span> <span>Rp <span id="pdf-subtotal">0</span></span></div><div id="pdf-baris-ongkir" class="hidden"><span>Biaya Kirim</span> <span>Rp <span id="pdf-ongkir">0</span></span></div><div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #000; font-weight: bold;"><span>GRAND TOTAL</span> <span>Rp <span id="pdf-total">0</span></span></div><div style="margin-top: 10px;"><span>Tunai</span> <span>Rp <span id="pdf-tunai">0</span></span></div><div><span>Kembalian</span> <span>Rp <span id="pdf-kembali">0</span></span></div></div><div class="footer-struk-pdf"><p>Harga sudah termasuk ppn & diskon (jika ada) & biaya tinting.</p><p>Barang yang sudah dibeli tidak dapat ditukar/dikembalikan.</p><div style="margin-top: 20px; border-top: 3px double #000; border-bottom: 3px double #000; padding: 10px 0; font-weight: bold; font-size: 16px;">STATUS: <span id="pdf-status-print"></span></div><p style="margin-top: 15px;">--- NOTA PEMBELIAN SAH ---</p><p>POS RODSEL V16.6</p><p>• Powered by Bang FER</p></div></div>
+        <div id="area-print-struk-thermal" class="struk-box-thermal hidden-screen"><div style="text-align: center; margin-bottom: 5px;"><img src="icon-struk.png" style="width: 60px; height: auto; display: block; margin: 0 auto;"></div><h2>TOKO CAT RODA SELATAN</h2><p class="subtitle">Jl Raya Parung Ciputat Komplek Sawangan Megah<br>Blok A1/A4</p><p class="subtitle">Tlp & Wa 62-857-1750-5188</p><div class="area-nota-thermal"><h3>NOTA: <span id="thermal-nota"></span></h3><svg id="thermal-barcode-nota" style="margin-top: 4px; max-width: 180px;"></svg></div><div class="info-struk-thermal"><div><span>Tanggal:</span> <span id="thermal-tgl"></span></div><div><span>Kasir/Sales:</span> <span id="thermal-sales"></span></div><div><span>Pelanggan:</span> <span id="thermal-pelanggan"></span></div><div id="thermal-pengiriman-box" class="hidden" style="flex-direction: column; border: 1px dashed #000; margin-top: 5px; text-align: center;"><strong>PENGIRIMAN</strong><span>Jarak: <span id="thermal-jarak"></span>Km | Brg: <span id="thermal-berat"></span>Kg</span></div></div><div style="border-top: 1px dashed #000; border-bottom: 1px dashed #000; margin: 5px 0; padding: 2px 0;"><table class="tabel-struk-thermal"><tbody id="struk-items-thermal"></tbody></table></div><div class="total-struk-thermal"><div style="font-weight: normal;"><span>Subtotal</span> <span>Rp <span id="thermal-subtotal">0</span></span></div><div id="thermal-baris-ongkir" class="hidden" style="font-weight: normal;"><span>Ongkir</span> <span>Rp <span id="thermal-ongkir">0</span></span></div><div style="margin-top: 3px; padding-top: 3px; border-top: 1px solid #000;"><span>GRAND TOTAL</span> <span>Rp <span id="thermal-total">0</span></span></div><div style="font-weight: normal; margin-top: 5px;"><span>Tunai</span> <span>Rp <span id="thermal-tunai">0</span></span></div><div style="font-weight: normal;"><span>Kembalian</span> <span>Rp <span id="thermal-kembali">0</span></span></div></div><div class="footer-struk-thermal"><p>Hrg tmsk ppn & dskn & by tinting.</p><p>Brg yg dibeli tdk dpt ditukar.</p><div style="margin-top: 10px; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 3px 0; font-weight: bold; font-size: 12px;">STATUS: <span id="thermal-status-print"></span></div><p style="margin-top: 10px;">-- NOTA SAH --</p><p>Powered by Bang FER</p></div></div>
         <div class="aksi-struk" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; max-width: 720px; margin-left: auto; margin-right: auto; padding-bottom: 40px;">
             <button class="btn-success" style="flex: 1; min-width: 150px; padding:14px; font-size:15px;" onclick="window.cetakStrukThermal()">🖨️ Print Thermal</button>
             <button class="btn-warning" style="flex: 1; min-width: 150px; padding:14px; font-size:15px;" onclick="window.simpanPDFStruk()">📄 Download PDF</button>
@@ -2068,6 +2068,119 @@
         };
         img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
     };
+      window.cetakLabelBarcode33x15 = function() {
+        const nama = document.getElementById("bc-item-nama").innerText;
+        const harga = document.getElementById("bc-item-harga").innerText;
+        const kode = window.barcodeItemAktif ? window.barcodeItemAktif.kode : "";
+
+        // Buat SVG barcode khusus ukuran mini 33x15mm agar garis tetap tajam & mudah discan
+        const tempSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        JsBarcode(tempSvg, kode, {
+            format: "CODE128",
+            width: 1.1,
+            height: 22,
+            displayValue: true,
+            fontSize: 8,
+            textMargin: 1,
+            margin: 0
+        });
+        const svgMarkup = new XMLSerializer().serializeToString(tempSvg);
+
+        // Buat iframe tersembunyi agar @page 33mm x 15mm tidak bentrok dengan struk 58mm
+        let printFrame = document.getElementById("frame-print-barcode-33x15");
+        if (!printFrame) {
+            printFrame = document.createElement("iframe");
+            printFrame.id = "frame-print-barcode-33x15";
+            printFrame.style.position = "fixed";
+            printFrame.style.right = "0";
+            printFrame.style.bottom = "0";
+            printFrame.style.width = "0";
+            printFrame.style.height = "0";
+            printFrame.style.border = "0";
+            document.body.appendChild(printFrame);
+        }
+
+        const doc = printFrame.contentWindow.document;
+        doc.open();
+        doc.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <style>
+                    @page {
+                        size: 33mm 15mm;
+                        margin: 0;
+                    }
+                    * {
+                        box-sizing: border-box;
+                        margin: 0;
+                        padding: 0;
+                    }
+                    html, body {
+                        width: 33mm;
+                        height: 15mm;
+                        overflow: hidden;
+                        font-family: Arial, Helvetica, sans-serif;
+                        background: #fff;
+                        color: #000;
+                    }
+                    .label-wrap {
+                        width: 33mm;
+                        height: 15mm;
+                        padding: 0.6mm 1mm;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        justify-content: center;
+                        text-align: center;
+                    }
+                    .nama {
+                        font-size: 6.2pt;
+                        font-weight: 800;
+                        line-height: 1.05;
+                        max-width: 31mm;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                    }
+                    .harga {
+                        font-size: 5.8pt;
+                        font-weight: 700;
+                        line-height: 1.05;
+                        margin-bottom: 0.4mm;
+                    }
+                    .bc-box {
+                        width: 31mm;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                    }
+                    .bc-box svg {
+                        max-width: 31mm;
+                        max-height: 8.5mm;
+                        width: auto;
+                        height: auto;
+                        display: block;
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="label-wrap">
+                    <div class="nama">${nama}</div>
+                    <div class="harga">${harga}</div>
+                    <div class="bc-box">${svgMarkup}</div>
+                </div>
+            </body>
+            </html>
+        `);
+        doc.close();
+
+        setTimeout(() => {
+            printFrame.contentWindow.focus();
+            printFrame.contentWindow.print();
+        }, 250);
+    };
+
 
     window.tambahBarang = async function() {
         const nama = document.getElementById("nama-barang").value.trim();
