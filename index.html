@@ -1133,13 +1133,30 @@
             <div id="bc-item-harga" style="font-weight: 700; font-size: 13px; color: #334155; margin-bottom: 6px;"></div>
             <svg id="svg-barcode-item" style="max-width: 100%; height: auto;"></svg>
         </div>
-            <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
+
+        <!-- INPUT QTY CETAK BARCODE -->
+        <div class="no-print" style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 12px; text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                <label for="qty-cetak-barcode" style="font-size: 13px; font-weight: 700; color: var(--text-main);">Jumlah Cetak (Qty):</label>
+                <input type="number" id="qty-cetak-barcode" value="1" min="1" max="500" style="width: 100px; text-align: center; font-weight: 800; font-size: 16px; border: 1.5px solid var(--primary); margin: 0; padding: 7px;">
+            </div>
+            <div style="display: flex; gap: 6px; margin-top: 8px;">
+                <button type="button" style="margin: 0; padding: 5px; font-size: 12px; background: #e2e8f0; color: #0f172a; box-shadow: none;" onclick="document.getElementById('qty-cetak-barcode').value = 1">1x</button>
+                <button type="button" style="margin: 0; padding: 5px; font-size: 12px; background: #e2e8f0; color: #0f172a; box-shadow: none;" onclick="document.getElementById('qty-cetak-barcode').value = 5">5x</button>
+                <button type="button" style="margin: 0; padding: 5px; font-size: 12px; background: #e2e8f0; color: #0f172a; box-shadow: none;" onclick="document.getElementById('qty-cetak-barcode').value = 10">10x</button>
+                <button type="button" style="margin: 0; padding: 5px; font-size: 12px; background: #e2e8f0; color: #0f172a; box-shadow: none;" onclick="document.getElementById('qty-cetak-barcode').value = 20">20x</button>
+                <button type="button" id="btn-qty-sesuai-stok" style="margin: 0; padding: 5px 8px; font-size: 12px; background: var(--primary-soft); color: var(--primary); box-shadow: none;" onclick="window.setQtySesuaiStok()">Sesuai Stok</button>
+            </div>
+        </div>
+
+        <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button class="btn-success" style="flex: 1; padding: 11px;" onclick="window.cetakLabelBarcode33x15()">🖨️ Print Label</button>
             <button class="btn-info" style="flex: 1; padding: 11px;" onclick="window.downloadBarcodePNG()">📥 Simpan PNG</button>
             <button class="btn-danger" style="width: 100%; padding: 10px; margin-top: 4px;" onclick="document.getElementById('modal-barcode-item').classList.add('hidden')">Tutup</button>
         </div>
     </div>
 </div>
+
 
 <!-- MODAL SCANNER BARCODE (KASIR: PRODUK & NO NOTA) -->
 <div id="modal-scanner-barcode" class="modal hidden" style="z-index: 9999;">
@@ -2021,13 +2038,14 @@
         tbody.innerHTML = html || "<tr><td colspan='7' style='text-align:center;'>Data barang masih kosong.</td></tr>";
     };
 
-    window.bukaBarcodeItem = function(id) {
+        window.bukaBarcodeItem = function(id) {
         const item = inventori.find(i => i.id === id);
         if (!item) return;
         const kodeBc = window.getKodeBarcodeItem(item);
-        window.barcodeItemAktif = { nama: item.nama, kode: kodeBc };
+        window.barcodeItemAktif = { nama: item.nama, kode: kodeBc, stok: item.stok || 1 };
         document.getElementById("bc-item-nama").innerText = item.nama;
         document.getElementById("bc-item-harga").innerText = "Rp " + (item.hargaJual || 0).toLocaleString('id-ID');
+        document.getElementById("qty-cetak-barcode").value = 1;
         try {
             JsBarcode("#svg-barcode-item", kodeBc, {
                 format: "CODE128",
@@ -2043,6 +2061,13 @@
         }
         document.getElementById("modal-barcode-item").classList.remove("hidden");
     };
+
+    window.setQtySesuaiStok = function() {
+        if (!window.barcodeItemAktif) return;
+        const stok = parseInt(window.barcodeItemAktif.stok) || 1;
+        document.getElementById("qty-cetak-barcode").value = stok > 0 ? stok : 1;
+    };
+
 
     window.downloadBarcodePNG = function() {
         if (!window.barcodeItemAktif) return;
@@ -2068,12 +2093,20 @@
         };
         img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
     };
+
       window.cetakLabelBarcode33x15 = function() {
         const nama = document.getElementById("bc-item-nama").innerText;
         const harga = document.getElementById("bc-item-harga").innerText;
         const kode = window.barcodeItemAktif ? window.barcodeItemAktif.kode : "";
+        let qtyCetak = parseInt(document.getElementById("qty-cetak-barcode").value) || 1;
 
-        // Buat SVG barcode khusus ukuran mini 33x15mm agar garis tetap tajam & mudah discan
+        if (qtyCetak < 1) qtyCetak = 1;
+        if (qtyCetak > 500) {
+            window.customAlert("Maksimal cetak sekaligus adalah 500 label.");
+            return;
+        }
+
+        // Buat SVG barcode khusus ukuran mini 33x15mm
         const tempSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
         JsBarcode(tempSvg, kode, {
             format: "CODE128",
@@ -2086,7 +2119,18 @@
         });
         const svgMarkup = new XMLSerializer().serializeToString(tempSvg);
 
-        // Buat iframe tersembunyi agar @page 33mm x 15mm tidak bentrok dengan struk 58mm
+        // Gandakan elemen label sebanyak qtyCetak (1 label = 1 halaman 33x15mm)
+        let semuaLabelHtml = "";
+        for (let i = 0; i < qtyCetak; i++) {
+            semuaLabelHtml += `
+                <div class="label-wrap">
+                    <div class="nama">${nama}</div>
+                    <div class="harga">${harga}</div>
+                    <div class="bc-box">${svgMarkup}</div>
+                </div>
+            `;
+        }
+
         let printFrame = document.getElementById("frame-print-barcode-33x15");
         if (!printFrame) {
             printFrame = document.createElement("iframe");
@@ -2118,8 +2162,6 @@
                     }
                     html, body {
                         width: 33mm;
-                        height: 15mm;
-                        overflow: hidden;
                         font-family: Arial, Helvetica, sans-serif;
                         background: #fff;
                         color: #000;
@@ -2133,6 +2175,13 @@
                         align-items: center;
                         justify-content: center;
                         text-align: center;
+                        overflow: hidden;
+                        page-break-after: always;
+                        break-after: page;
+                    }
+                    .label-wrap:last-child {
+                        page-break-after: auto;
+                        break-after: auto;
                     }
                     .nama {
                         font-size: 6.2pt;
@@ -2165,11 +2214,7 @@
                 </style>
             </head>
             <body>
-                <div class="label-wrap">
-                    <div class="nama">${nama}</div>
-                    <div class="harga">${harga}</div>
-                    <div class="bc-box">${svgMarkup}</div>
-                </div>
+                ${semuaLabelHtml}
             </body>
             </html>
         `);
@@ -2180,7 +2225,6 @@
             printFrame.contentWindow.print();
         }, 250);
     };
-
 
     window.tambahBarang = async function() {
         const nama = document.getElementById("nama-barang").value.trim();
