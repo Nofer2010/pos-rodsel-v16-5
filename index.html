@@ -2349,31 +2349,41 @@
         }
     };
 
-    window.mulaiKameraScanner = function() {
-        window.html5QrScanner = new Html5Qrcode("reader-barcode-kasir");
-        window.html5QrScanner.start(
-            { facingMode: "environment" },
-            { fps: 10, qrbox: { width: 250, height: 140 } },
-            (decodedText) => {
-                window.prosesHasilScanBarcode(decodedText);
-            },
-            () => {}
-        ).catch((err) => {
-            console.warn("Gagal membuka kamera belakang:", err);
-        });
+        window.mulaiKameraScanner = function() {
+        try {
+            window.html5QrScanner = new Html5Qrcode("reader-barcode-kasir");
+            window.html5QrScanner.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: { width: 250, height: 140 } },
+                (decodedText) => {
+                    window.prosesHasilScanBarcode(decodedText);
+                },
+                () => {}
+            ).catch((err) => {
+                console.warn("Gagal membuka kamera:", err);
+                window.html5QrScanner = null;
+            });
+        } catch (err) {
+            console.warn("Error inisialisasi scanner:", err);
+            window.html5QrScanner = null;
+        }
     };
 
     window.tutupScannerBarcode = function() {
+        const modal = document.getElementById("modal-scanner-barcode");
+        if (modal) modal.classList.add("hidden");
+
         if (window.html5QrScanner) {
-            window.html5QrScanner.stop().then(() => {
-                window.html5QrScanner.clear();
-                window.html5QrScanner = null;
-            }).catch(() => {
-                window.html5QrScanner = null;
-            });
+            const scanner = window.html5QrScanner;
+            window.html5QrScanner = null;
+            try {
+                scanner.stop().then(() => {
+                    scanner.clear();
+                }).catch(() => {});
+            } catch (e) {}
         }
-        document.getElementById("modal-scanner-barcode").classList.add("hidden");
     };
+
 
     window.prosesHasilScanBarcode = function(kodeHasil) {
         const kode = (kodeHasil || "").trim();
